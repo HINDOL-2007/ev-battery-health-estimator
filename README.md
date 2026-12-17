@@ -18,7 +18,6 @@ Second-hand EV buyers struggle to judge a battery's true condition, and the dash
 |---|---|
 | Web app | https://ev-battery-health-estimator-1.onrender.com |
 | API | https://ev-battery-health-estimator-gkrd.onrender.com |
-| API docs | https://ev-battery-health-estimator-gkrd.onrender.com/docs |
 
 > The API runs on a free Render instance and sleeps when idle. The first request can take about 50 seconds while it wakes up.
 
