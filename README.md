@@ -1,40 +1,32 @@
-# EV Battery Health & Range Estimator – Backend (Hindol)
+# Cellar — EV battery health estimator
 
-## Run
-```bash
-pip install -r requirements.txt
-python data_generator.py     # builds data/synthetic_data.csv
-python train_model.py        # trains + saves model/soh_model.joblib
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+A responsive, no-build frontend for the EV Battery Health Estimator. It runs as a static site and uses the demo response by default, so the report is ready for a quick presentation without waiting for the API.
+
+## Run locally
+
+Open this directory with a static file server, for example:
+
+```sh
+npx serve .
 ```
-Docs for Swaraj/Sumit: http://localhost:8000/docs
 
-Tests: `python -m pytest -q`
+Then open the local URL printed by the server. ES modules need to be served over HTTP; opening `index.html` directly as a `file://` URL is not supported.
 
-## Endpoints
-- `GET /health`
-- `POST /predict` (fields exactly as in the team guide; `charge_cycles` and `avg_daily_km` optional)
+## Switch to the live API
 
-## How it works
-1. **SoH model**: Gradient Boosting predicts battery health from age, odometer, charge cycles,
-   fast-charge share, climate, charge limit, daily km. Two extra quantile models (10th/90th percentile)
-   give a health range -> confidence level (narrow range = higher confidence).
-2. **Real range** = claimed range x SoH x 0.92 (real-world factor) x temperature factor.
-3. **Verdict**: >=85 Good, 70-85 Fair, <70 Risky.
-4. **Cycles missing?** Estimated as odometer / claimed range, and confidence is lowered.
+In [config.js](./config.js), set `USE_MOCK_DATA` to `false`. The form then sends JSON to `POST https://ev-battery-health-estimator-gkrd.onrender.com/predict`.
 
-## Using real data (do this to boost credibility)
-Download NASA / Oxford / Kaggle battery data, convert it to a CSV with the columns
-`vehicle_age_years, odometer_km, charge_cycles, fast_charge_percent, avg_temperature_c,
-typical_charge_limit_percent, avg_daily_km, soh_percent`, save as `data/real_data.csv`,
-re-run `python train_model.py`. It is merged automatically.
+Request fields follow the API OpenAPI schema:
 
-## Honest limitation (say this in the pitch)
-Public data has no complete "used-car" records, so the base model is trained on a physics-inspired
-simulation (calendar + cycle ageing, temperature, fast-charge and charge-limit stress) calibrated to
-published Li-ion behaviour, and can be refined with real data. Accuracy numbers (MAE ~1.3 points)
-are measured on that simulated set, so do not present them as real-world accuracy.
+- Required: `vehicle_age_years` (0–15), `odometer_km` (0–400,000), `battery_capacity_kwh` (>5–250), `claimed_range_km` (>50–900), `fast_charge_percent` (0–100), `avg_temperature_c` (−20–55).
+- Optional: `charge_cycles` (0–5,000), `avg_daily_km` (0–500), `typical_charge_limit_percent` (50–100).
 
-## Deploy (Render/Railway)
-Build: `pip install -r requirements.txt && python data_generator.py && python train_model.py`
-Start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+The response adapter accepts the API keys (`battery_health_percent`, `confidence_score`, `claimed_range_km`, `estimated_real_range_km`, `tips`) and the supplied demo keys (`health_percentage`, `confidence`, `dashboard_range_km`, `estimated_real_range_km`, `charging_tips`). The mock keeps the requested example response in `config.js`.
+
+## Included states
+
+- Helpful pre-check state, with a preview of report metrics.
+- In-progress diagnostic view and skeletons.
+- Friendly timeout, network, and server error view with retry.
+- Result report with health gauge, confidence, range comparison, verdict, and charging recommendations.
+- Inline input validation and quick-fill vehicle profiles.
