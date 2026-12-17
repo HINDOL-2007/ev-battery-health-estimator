@@ -16,7 +16,7 @@ Second-hand EV buyers struggle to judge a battery's true condition, and the dash
 
 | | Link |
 |---|---|
-| Web app | `ADD-YOUR-FRONTEND-LINK-HERE` |
+| Web app | https://ev-battery-health-estimator-1.onrender.com |
 | API | https://ev-battery-health-estimator-gkrd.onrender.com |
 | API docs | https://ev-battery-health-estimator-gkrd.onrender.com/docs |
 
