@@ -18,6 +18,7 @@ Second-hand EV buyers struggle to judge a battery's true condition, and the dash
 |---|---|
 | Web app | https://ev-battery-health-estimator-1.onrender.com |
 | API | https://ev-battery-health-estimator-gkrd.onrender.com |
+| API docs | https://ev-battery-health-estimator-gkrd.onrender.com/docs |
 
 > The API runs on a free Render instance and sleeps when idle. The first request can take about 50 seconds while it wakes up.
 
@@ -124,11 +125,29 @@ Then open `index.html` in a browser (or use VS Code Live Server). To use a local
 
 ## Data and limitations
 
+### Data
 Public datasets do not contain complete used-car records (age, usage, charging habits and measured battery health together). The base model is therefore trained on a **physics-inspired simulation** (calendar ageing, cycle ageing, and stress from temperature, fast charging and high charge limits), calibrated to published Li-ion behaviour.
 
-- Accuracy figures measured on this simulated data (MAE about 1.3 health points) are **not** real-world accuracy.
+- Accuracy figures measured on this simulated data (MAE about 1.3 health points) are **not** real-world accuracy. They show that the model learned the simulation, not that it matches real cars.
+- The confidence range comes from the same simulated data, so it has not been checked against real batteries.
 - Real battery data can be merged: save it as `backend/data/real_data.csv` with the columns `vehicle_age_years, odometer_km, charge_cycles, fast_charge_percent, avg_temperature_c, typical_charge_limit_percent, avg_daily_km, soh_percent`, then run `train_model.py` again.
-- Predictions are estimates for guidance. They do not replace a professional battery inspection or an official battery health report.
+
+### Model
+- **Limited input features.** The model does not know the battery chemistry (NMC, LFP and others age differently), the car brand or model, the cooling system, or the battery pack's manufacturing quality.
+- **Self-reported inputs.** Results depend on what the user enters (odometer, charge cycles, fast-charging share, climate). A seller can enter inaccurate values, and the app cannot verify them.
+- **Estimated cycles.** If charge cycles are not provided, they are estimated from the odometer and the claimed range, which is only a rough guess.
+- **Outside the training range.** Predictions for very old cars, very high mileage or extreme temperatures are less reliable, because the model has seen few or no such examples. The model may then underestimate the damage.
+- **Hidden battery problems.** It cannot detect cell imbalance, battery management system faults, past accidents or water damage, repairs, or a replaced battery pack.
+
+### Range estimate
+- The real-world range uses a simplified formula (a fixed real-world factor and a simple temperature factor).
+- It does not account for driving style, speed, highway or city mix, terrain, payload, tyre condition, or heater and AC usage.
+- Real range can differ noticeably from the estimate in everyday driving.
+
+### Product and deployment
+- The result is an **estimate for guidance only**. It does not replace a professional battery inspection or an official battery health report, and it should not be the only basis for buying a car or setting its price.
+- The app gives no price recommendation and no warranty or insurance advice.
+- The free hosting sleeps when idle, so the first request can take about 50 seconds. There is no user login, rate limiting or request storage.
 
 ## Tech stack
 
