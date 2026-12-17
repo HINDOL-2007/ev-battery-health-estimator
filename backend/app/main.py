@@ -43,7 +43,7 @@ class PredictRequest(BaseModel):
     charge_cycles: Optional[float] = Field(None, ge=0, le=5000)
     fast_charge_percent: float = Field(..., ge=0, le=100)
     avg_temperature_c: float = Field(..., ge=-20, le=55)
-    avg_daily_km: Optional[float] = Field(None, ge=0, le=500)
+    avg_daily_km: Optional[float] = Field(40, ge=0, le=500)
     typical_charge_limit_percent: Optional[float] = Field(80, ge=50, le=100)
     battery_chemistry: Literal["unknown", "nmc", "lfp", "nca"] = "unknown"
     range_standard: Literal["WLTP", "EPA", "CLTC", "ARAI", "other"] = "WLTP"

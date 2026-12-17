@@ -476,3 +476,45 @@ restoreState();
 if (!USE_MOCK_DATA) {
   fetch(`${API_BASE_URL}${HEALTH_ENDPOINT}`, { method: "GET" }).catch(() => {});
 }
+
+const THEME_KEY = "cellar_theme";
+const themeToggle = document.querySelector("#theme-toggle");
+const themeIcon = document.querySelector("#theme-icon");
+const themeText = document.querySelector("#theme-text");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+function applyTheme(theme, persist = false) {
+  const mode = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = mode;
+  if (themeMeta) themeMeta.setAttribute("content", mode === "dark" ? "#111714" : "#f4f6f1");
+  if (themeToggle) {
+    const isDark = mode === "dark";
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  if (themeIcon) themeIcon.textContent = mode === "dark" ? "☀" : "☾";
+  if (themeText) themeText.textContent = mode === "dark" ? "Light" : "Dark";
+  if (persist) {
+    try { localStorage.setItem(THEME_KEY, mode); } catch { /* ignore */ }
+  }
+}
+
+function initTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch { /* ignore */ }
+  const preferred = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  applyTheme(saved === "dark" || saved === "light" ? saved : preferred, false);
+  themeToggle?.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next, true);
+  });
+  if (window.matchMedia) {
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+      let currentSaved = null;
+      try { currentSaved = localStorage.getItem(THEME_KEY); } catch { /* ignore */ }
+      if (!currentSaved) applyTheme(e.matches ? "dark" : "light", false);
+    });
+  }
+}
+
+initTheme();

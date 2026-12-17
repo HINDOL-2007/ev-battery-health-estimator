@@ -264,3 +264,48 @@ button:focus-visible,a:focus-visible,summary:focus-visible,.range-slider:focus-v
   .site-footer{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Theme toggle button */
+.theme-toggle{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;margin-left:6px;border-radius:999px;border:1px solid #d7ddd4;background:#fff;color:#2c3830;font:600 10px "DM Mono",monospace;letter-spacing:.4px;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .15s}
+.theme-toggle:hover{border-color:#8ebc6d;background:#f4f9ef;color:#243d1f;transform:translateY(-1px)}
+.theme-icon{font-size:12px;line-height:1}
+
+/* Dark theme overrides */
+[data-theme="dark"]{color-scheme:dark;--ink:#e9efe9;--muted:#9aa69d;--line:#2a352e;--paper:#18211c;--dark:#0f1612;--tone:#9ddc73;background:#111714;color:#e9efe9}
+[data-theme="dark"] body{background:radial-gradient(ellipse at 79% 14%,#1d2e23 0,transparent 36%),#111714;color:#e9efe9}
+[data-theme="dark"] .topbar,[data-theme="dark"] .site-footer{border-color:#26312a}
+[data-theme="dark"] .brand,[data-theme="dark"] .intro h1,[data-theme="dark"] .card-heading h2{color:#edf3ed}
+[data-theme="dark"] .brand-mark i{background:#d7e3d8}
+[data-theme="dark"] .brand-mark i:nth-child(2){background:#95cc69}
+[data-theme="dark"] .topbar-right,[data-theme="dark"] .edition,[data-theme="dark"] .eyebrow,[data-theme="dark"] .results-topline,[data-theme="dark"] .report-code,[data-theme="dark"] .site-footer{color:#9ca89f}
+[data-theme="dark"] .topbar-divider{background:#303d34}
+[data-theme="dark"] .intro-bottom p,[data-theme="dark"] .trust-note{color:#a8b4aa}
+[data-theme="dark"] .intro h1 span{color:#94cb6b}
+[data-theme="dark"] .form-card{background:#18211c;border-color:#28342d;box-shadow:0 12px 34px #00000055}
+[data-theme="dark"] .section-index span,[data-theme="dark"] .muted,[data-theme="dark"] .optional{color:#8e9b91}
+[data-theme="dark"] .required-note,[data-theme="dark"] .field-label,[data-theme="dark"] .field-hint,[data-theme="dark"] .range-labels,[data-theme="dark"] .form-footnote{color:#9aa79d}
+[data-theme="dark"] .section-title h3{color:#e2ebe2}
+[data-theme="dark"] .section-rule{background:#28342c}
+[data-theme="dark"] .preset-block{background:#131b16}
+[data-theme="dark"] .preset-chip{background:#1c2720;border-color:#2d3b32;color:#cbd6cc}
+[data-theme="dark"] .preset-chip:hover,[data-theme="dark"] .preset-chip.selected{border-color:#8ebc6d;background:#233326;color:#e6f4dc}
+[data-theme="dark"] .input-wrap{background:#121915;border-color:#2d3b32}
+[data-theme="dark"] .input-wrap:focus-within{border-color:#88bf62;box-shadow:0 0 0 3px #88bf6230}
+[data-theme="dark"] .input-wrap input,[data-theme="dark"] .input-wrap select{color:#edf3ed}
+[data-theme="dark"] .input-wrap select option{background:#18211c;color:#edf3ed}
+[data-theme="dark"] .input-wrap input::placeholder{color:#6f7d73}
+[data-theme="dark"] .unit{color:#8e9b91}
+[data-theme="dark"] .field-live{color:#9fd575}
+[data-theme="dark"] .range-slider{background:linear-gradient(to right,#87bd63 var(--range-progress),#2a372f var(--range-progress))}
+[data-theme="dark"] .range-slider::-webkit-slider-thumb{background:#18211c;border-color:#98cf6d}
+[data-theme="dark"] .range-slider::-moz-range-thumb{background:#18211c;border-color:#98cf6d}
+[data-theme="dark"] .form-error:not(:empty){background:#331c1a;border-color:#6b3530;color:#f2b5ae}
+[data-theme="dark"] .submit-button{background:#a8d87f;color:#162218}
+[data-theme="dark"] .submit-button:hover:not(:disabled){background:#bde796}
+[data-theme="dark"] .button-arrow{background:#1d2b20;color:#bfe89a}
+[data-theme="dark"] .result-card{background:#151e19;border-color:#2c3a31;box-shadow:0 16px 40px #00000066}
+[data-theme="dark"] .privacy-strip{background:#18211c;border-color:#28342d;color:#a0aca2}
+[data-theme="dark"] .privacy-strip p b{color:#dde7dd}
+[data-theme="dark"] .theme-toggle{background:#1b251f;border-color:#303f35;color:#e4ece4}
+[data-theme="dark"] .theme-toggle:hover{border-color:#8ebc6d;background:#243426;color:#f0f8ea}
+@media(max-width:760px){.topbar-label{display:none}.theme-toggle{height:28px;padding:0 9px}}
