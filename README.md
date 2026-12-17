@@ -176,8 +176,7 @@ Python, FastAPI, scikit-learn, pandas, joblib, HTML, CSS, JavaScript, Render.
 |---|---|
 | Hindol Paramanick (lead) | Backend and ML model |
 | Swaraj Singha | Frontend |
-| Utsav Dey | Presentation |
-| Sumit Roy | Testing |
+| Sumit Roy | Testing and Presentation |
 
 ## Future work
 
