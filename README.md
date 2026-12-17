@@ -18,6 +18,7 @@ Second-hand EV buyers struggle to judge a battery's true condition, and the dash
 |---|---|
 | Web app | https://ev-battery-health-estimator-1.onrender.com |
 | API | https://ev-battery-health-estimator-gkrd.onrender.com |
+| API docs | https://ev-battery-health-estimator-gkrd.onrender.com/docs |
 
 > The API runs on a free Render instance and sleeps when idle. The first request can take about 50 seconds while it wakes up.
 
@@ -121,6 +122,24 @@ Then open `index.html` in a browser (or use VS Code Live Server). To use a local
   - Build: `pip install -r requirements.txt && python data_generator.py && python train_model.py`
   - Start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
 - **Frontend:** Render Static Site (or Netlify), publish directory `.`
+
+## Model accuracy
+
+Measured on a held-out test set (20% of the data, 1,200 samples, never used for training). The data is **simulated** (see limitations below), so these numbers show how well the model learned the simulated battery behaviour. They are **not** real-world accuracy.
+
+| Metric | Result |
+|---|---|
+| Mean absolute error (MAE) | **1.28** health points |
+| Root mean squared error (RMSE) | **1.60** health points |
+| R² score | **0.946** |
+| Predictions within ±2 health points | **80.5%** |
+| Predictions within ±5 health points | **99.8%** |
+| Verdict accuracy (Good / Fair / Risky) | **93.3%** |
+| Confidence band coverage (target 80%) | **76.3%** |
+
+How to read this: on average the predicted health is about 1.3 points away from the simulated value, and the verdict matches in about 93 of 100 cases. The confidence band (10th to 90th percentile) contains the true value 76% of the time, slightly below the 80% target, so it is a little over-confident.
+
+To reproduce, run `python train_model.py` in the `backend` folder. It prints the MAE, R² and band coverage. If you retrain with real data or changed ranges, update this table with the new results.
 
 ## Data and limitations
 
