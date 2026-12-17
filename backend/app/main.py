@@ -72,7 +72,10 @@ def make_tips(r: PredictRequest, soh: float) -> List[str]:
         tips.append("Usage habits look battery-friendly. Still verify with a diagnostic scan before buying.")
     return tips
 
-
+@app.get("/")
+def root():
+    return {"message": "EV Battery Health API is running", "docs": "/docs", "predict": "POST /predict"}
+  
 @app.get("/health")
 def health():
     return {"status": "ok", "model_loaded": bundle is not None}
