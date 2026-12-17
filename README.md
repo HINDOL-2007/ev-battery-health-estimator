@@ -284,7 +284,7 @@ Cellar is meant to guide a decision, not to replace a professional diagnostic sc
 
 ##  Acknowledgements
 
-- **Team:** Hindol Paramanick (team lead, backend and ML model), Swaraj Singha (frontend), Utsav Dey (presentation), Sumit Roy (testing).
+- **Team:** Hindol Paramanick (team lead, backend and ML model), Swaraj Singha (frontend), Sumit Roy (testing and presentation).
 - **DOOMSNIGHT Hackathon** organisers, for the problem statement and the opportunity.
 - The open-source projects this work builds on: FastAPI, Pydantic, scikit-learn, pandas, NumPy and joblib.
 - Published research on lithium-ion battery ageing, which guided the shape of the degradation simulation.
