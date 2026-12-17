@@ -1,9 +1,0 @@
-fastapi==0.115.0
-uvicorn[standard]==0.30.6
-scikit-learn
-pandas
-numpy
-joblib
-pydantic>=2
-httpx
-pytest
