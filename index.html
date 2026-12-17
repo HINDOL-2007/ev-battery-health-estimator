@@ -15,82 +15,116 @@
   <body>
     <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="#top" aria-label="Cellar home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>cellar<span class="brand-dot">.</span></span></a>
-        <div class="topbar-right"><span class="live-dot"></span><span>BATTERY INTELLIGENCE</span><span class="topbar-divider"></span><span class="edition">EV HEALTH REPORT&nbsp; / &nbsp;01</span></div>
+        <a class="brand" href="#top" aria-label="Cellar home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>cellar<span class="brand-dot" aria-hidden="true">.</span></span></a>
+        <div class="topbar-right"><span class="live-dot" aria-hidden="true"></span><span>BATTERY INTELLIGENCE</span><span class="topbar-divider" aria-hidden="true"></span><span class="edition">EV HEALTH REPORT&nbsp; / &nbsp;01</span></div>
       </header>
 
       <main id="top">
         <section class="intro">
-          <div class="eyebrow"><span>THE LONGEVITY CHECK</span><span class="eyebrow-line"></span><span>01 — 03 MIN</span></div>
+          <div class="eyebrow"><span>THE LONGEVITY CHECK</span><span class="eyebrow-line" aria-hidden="true"></span><span>01 — 03 MIN</span></div>
           <h1>Know what’s<br class="mobile-break" /> under the <span>hood.</span></h1>
-          <div class="intro-bottom"><p>A clearer picture of your EV battery. A few details in, a more confident decision out.</p><div class="trust-note"><span class="lock-icon" aria-hidden="true">⌑</span> YOUR DATA STAYS YOURS</div></div>
+          <div class="intro-bottom">
+            <p>A clearer picture of your EV battery. A few details in, a more confident decision out.</p>
+            <div class="trust-note"><span class="lock-icon" aria-hidden="true">⌑</span><span>NO ACCOUNT NEEDED · SENT ONLY TO COMPUTE</span></div>
+          </div>
         </section>
 
         <section class="workspace" aria-label="Battery health estimator">
           <form class="form-card" id="battery-form" novalidate>
-            <div class="card-heading"><div><div class="section-index">01 <span>/ INPUT</span></div><h2>Your vehicle</h2></div><span class="required-note"><b>*</b> REQUIRED</span></div>
+            <div class="card-heading"><div><div class="section-index">01 <span>/ INPUT</span></div><h2>Your vehicle</h2></div><span class="required-note"><b aria-hidden="true">*</b> REQUIRED</span></div>
 
             <div class="preset-block"><span class="field-label">START WITH A PROFILE</span><div class="preset-list" role="group" aria-label="Preset vehicle profiles">
-              <button type="button" class="preset-chip" data-preset="commuter"><span class="preset-dot mint"></span>Commuter</button>
-              <button type="button" class="preset-chip" data-preset="fleet"><span class="preset-dot orange"></span>Fleet workhorse</button>
-              <button type="button" class="preset-chip" data-preset="city"><span class="preset-dot blue"></span>City runabout</button>
+              <button type="button" class="preset-chip" data-preset="commuter"><span class="preset-dot mint" aria-hidden="true"></span>Commuter</button>
+              <button type="button" class="preset-chip" data-preset="fleet"><span class="preset-dot orange" aria-hidden="true"></span>Fleet workhorse</button>
+              <button type="button" class="preset-chip" data-preset="city"><span class="preset-dot blue" aria-hidden="true"></span>City runabout</button>
             </div></div>
 
-            <div class="form-section"><div class="section-title"><span class="section-icon">◉</span><h3>Vehicle profile</h3><span class="section-rule"></span></div>
+            <div class="form-section"><div class="section-title"><span class="section-icon" aria-hidden="true">◉</span><h3>Vehicle profile</h3><span class="section-rule" aria-hidden="true"></span></div>
               <div class="field-grid two-col">
-                <label class="field" for="vehicle_age_years"><span class="field-label">VEHICLE AGE <b>*</b></span><span class="input-wrap"><input id="vehicle_age_years" name="vehicle_age_years" type="number" min="0" max="15" step="0.5" value="3" required /><span class="unit">years</span></span><span class="field-hint">0–15 years</span></label>
-                <label class="field" for="battery_capacity_kwh"><span class="field-label">BATTERY CAPACITY <b>*</b></span><span class="input-wrap"><input id="battery_capacity_kwh" name="battery_capacity_kwh" type="number" min="5" max="250" step="any" value="75" required /><span class="unit">kWh</span></span><span class="field-hint">Above 5, up to 250 kWh</span></label>
-              </div>
-            </div>
-
-            <div class="form-section"><div class="section-title"><span class="section-icon">↗</span><h3>Usage &amp; range</h3><span class="section-rule"></span></div>
-              <div class="field-grid two-col">
-                <label class="field" for="odometer_km"><span class="field-label">ODOMETER <b>*</b></span><span class="input-wrap"><input id="odometer_km" name="odometer_km" type="number" min="0" max="400000" step="100" value="42000" required /><span class="unit">km</span></span><span class="field-hint">0–400,000 km</span></label>
-                <label class="field" for="claimed_range_km"><span class="field-label">CLAIMED RANGE <b>*</b></span><span class="input-wrap"><input id="claimed_range_km" name="claimed_range_km" type="number" min="50" max="900" step="any" value="420" required /><span class="unit">km</span></span><span class="field-hint">Above 50, up to 900 km</span></label>
+                <label class="field" for="vehicle_age_years"><span class="field-label">VEHICLE AGE <b aria-hidden="true">*</b></span><span class="input-wrap"><input id="vehicle_age_years" name="vehicle_age_years" type="number" min="0" max="15" step="0.5" value="3" required /><span class="unit">years</span></span><span class="field-hint">0–15 years</span></label>
+                <label class="field" for="battery_capacity_kwh"><span class="field-label">BATTERY CAPACITY <b aria-hidden="true">*</b></span><span class="input-wrap"><input id="battery_capacity_kwh" name="battery_capacity_kwh" type="number" min="5.01" max="250" step="any" value="75" required /><span class="unit">kWh</span></span><span class="field-hint">Above 5, up to 250 kWh</span></label>
               </div>
               <div class="field-grid two-col optional-row">
-                <label class="field" for="avg_daily_km"><span class="field-label">DAILY DISTANCE <span class="optional">OPTIONAL</span></span><span class="input-wrap"><input id="avg_daily_km" name="avg_daily_km" type="number" min="0" max="500" step="1" value="40" /><span class="unit">km / day</span></span><span class="field-hint">0–500 km per day</span></label>
-                <label class="field" for="charge_cycles"><span class="field-label">CHARGE CYCLES <span class="optional">OPTIONAL</span></span><span class="input-wrap"><input id="charge_cycles" name="charge_cycles" type="number" min="0" max="5000" step="50" placeholder="Not sure? Skip" /></span><span class="field-hint">0–5,000 cycles</span></label>
+                <label class="field" for="battery_chemistry"><span class="field-label">BATTERY CHEMISTRY <span class="optional">OPTIONAL</span></span><span class="input-wrap select-wrap"><select id="battery_chemistry" name="battery_chemistry"><option value="unknown">Not sure</option><option value="nmc">NMC</option><option value="lfp">LFP</option><option value="nca">NCA</option></select></span><span class="field-hint">LFP packs age slower under cycling</span></label>
+                <label class="field" for="actual_soh_percent"><span class="field-label">CAR’S OWN SOH <span class="optional">OPTIONAL</span></span><span class="input-wrap"><input id="actual_soh_percent" name="actual_soh_percent" type="number" min="0" max="100" step="0.1" placeholder="Compare BMS reading" /><span class="unit">%</span></span><span class="field-hint">0–100% if known from scan</span></label>
               </div>
             </div>
 
-            <div class="form-section"><div class="section-title"><span class="section-icon">ϟ</span><h3>Charging &amp; climate</h3><span class="section-rule"></span></div>
-              <label class="field slider-field" for="fast_charge_percent"><span class="field-label">FAST CHARGING SHARE <span class="field-live"><output id="fast-output">25</output>%</span></span><input class="range-slider" id="fast_charge_percent" name="fast_charge_percent" type="range" min="0" max="100" value="25" /><span class="range-labels"><span>Mostly AC</span><span>Mostly DC fast</span></span></label>
-              <div class="field-grid two-col bottom-fields">
-                <label class="field" for="avg_temperature_c"><span class="field-label">AVERAGE CLIMATE <b>*</b></span><span class="input-wrap"><input id="avg_temperature_c" name="avg_temperature_c" type="number" min="-20" max="55" step="1" value="22" required /><span class="unit">°C</span></span><span class="field-hint">−20 to 55 °C</span></label>
-                <label class="field" for="typical_charge_limit_percent"><span class="field-label">USUAL CHARGE LIMIT <span class="optional">OPTIONAL</span></span><span class="input-wrap"><input id="typical_charge_limit_percent" name="typical_charge_limit_percent" type="number" min="50" max="100" step="5" value="80" /><span class="unit">%</span></span><span class="field-hint">50–100%</span></label>
+            <div class="form-section"><div class="section-title"><span class="section-icon" aria-hidden="true">↗</span><h3>Usage &amp; range</h3><span class="section-rule" aria-hidden="true"></span></div>
+              <div class="field-grid two-col">
+                <label class="field" for="odometer_km"><span class="field-label">ODOMETER <b aria-hidden="true">*</b></span><span class="input-wrap"><input id="odometer_km" name="odometer_km" type="number" min="0" max="400000" step="100" value="42000" required /><span class="unit">km</span></span><span class="field-hint">0–400,000 km</span></label>
+                <label class="field" for="claimed_range_km"><span class="field-label">CLAIMED RANGE <b aria-hidden="true">*</b></span><span class="input-wrap"><input id="claimed_range_km" name="claimed_range_km" type="number" min="50.01" max="900" step="any" value="420" required /><span class="unit">km</span></span><span class="field-hint">Above 50, up to 900 km</span></label>
+              </div>
+              <div class="field-grid two-col optional-row">
+                <label class="field" for="range_standard"><span class="field-label">TEST STANDARD <span class="optional">OPTIONAL</span></span><span class="input-wrap select-wrap"><select id="range_standard" name="range_standard"><option value="WLTP">WLTP</option><option value="EPA">EPA</option><option value="CLTC">CLTC</option><option value="ARAI">ARAI</option><option value="other">Other</option></select></span><span class="field-hint">Adjusts lab-to-real range</span></label>
+                <label class="field" for="avg_daily_km"><span class="field-label">DAILY DISTANCE <span class="optional">OPTIONAL</span></span><span class="input-wrap"><input id="avg_daily_km" name="avg_daily_km" type="number" min="0" max="500" step="1" value="40" /><span class="unit">km / day</span></span><span class="field-hint">Blank defaults to 40 km/day</span></label>
+              </div>
+              <div class="field-grid optional-row">
+                <label class="field" for="charge_cycles"><span class="field-label">CHARGE CYCLES <span class="optional">OPTIONAL</span></span><span class="input-wrap"><input id="charge_cycles" name="charge_cycles" type="number" min="0" max="5000" step="50" placeholder="Not sure? Leave blank to estimate" /><span class="unit">cycles</span></span><span class="field-hint">Blank estimates as odometer ÷ claimed range</span></label>
               </div>
             </div>
-            <div class="form-error" id="form-error" role="alert" aria-live="polite"></div>
-            <button class="submit-button" type="submit"><span>Run battery check</span><span class="button-arrow" aria-hidden="true">↗</span></button>
-            <p class="form-footnote"><span>✳</span> An estimate to help guide your next conversation.</p>
+
+            <div class="form-section"><div class="section-title"><span class="section-icon" aria-hidden="true">ϟ</span><h3>Charging &amp; climate</h3><span class="section-rule" aria-hidden="true"></span></div>
+              <label class="field slider-field" for="fast_charge_percent"><span class="field-label">FAST CHARGING SHARE <span class="field-live"><output id="fast-output" for="fast_charge_percent">25</output>%</span></span><input class="range-slider" id="fast_charge_percent" name="fast_charge_percent" type="range" min="0" max="100" value="25" aria-valuetext="25% DC fast charging" /><span class="range-labels"><span>Mostly AC</span><span>Mostly DC fast</span></span></label>
+              <div class="field-grid two-col bottom-fields">
+                <label class="field" for="avg_temperature_c"><span class="field-label">AVERAGE CLIMATE <b aria-hidden="true">*</b></span><span class="input-wrap"><input id="avg_temperature_c" name="avg_temperature_c" type="number" min="-20" max="55" step="1" value="22" required /><span class="unit">°C</span></span><span class="field-hint">−20 to 55 °C</span></label>
+                <label class="field" for="typical_charge_limit_percent"><span class="field-label">USUAL CHARGE LIMIT <span class="optional">OPTIONAL</span></span><span class="input-wrap"><input id="typical_charge_limit_percent" name="typical_charge_limit_percent" type="number" min="50" max="100" step="5" value="80" /><span class="unit">%</span></span><span class="field-hint">Blank defaults to 80%</span></label>
+              </div>
+            </div>
+            <div class="form-error" id="form-error" role="alert"></div>
+            <button class="submit-button" id="submit-button" type="submit"><span id="submit-label">Run battery check</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            <p class="form-footnote"><span aria-hidden="true">✳</span> An estimate to help guide your next conversation.</p>
           </form>
 
           <section class="results-column" aria-label="Battery health results" aria-live="polite">
             <div class="results-topline"><span>02 <span class="muted">/ DIAGNOSTIC</span></span><span class="report-code">REPORT <span id="report-id">— — —</span></span></div>
             <div class="result-card" id="result-card">
-              <div class="empty-state" id="empty-state"><div class="empty-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="battery-illustration"><span class="battery-cap"></span><span class="battery-fill"></span><span class="battery-spark">ϟ</span></div><span class="art-star star-one">✳</span><span class="art-star star-two">·</span></div><div class="empty-copy"><span class="empty-kicker">YOUR REPORT STARTS HERE</span><h2>Good to know<br />before you go.</h2><p>Your report will bring your battery’s current state into focus.</p></div><div class="metric-preview"><div><span class="preview-icon">◌</span><span>State of health</span></div><div><span class="preview-icon">↗</span><span>Real-world range</span></div><div><span class="preview-icon">ϟ</span><span>What to do next</span></div></div><div class="empty-foot"><span class="tiny-spark">✳</span> A smarter way to stay in the know.</div></div>
+              <div class="empty-state" id="empty-state"><div class="empty-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="battery-illustration"><span class="battery-cap"></span><span class="battery-fill"></span><span class="battery-spark">ϟ</span></div><span class="art-star star-one">✳</span><span class="art-star star-two">·</span></div><div class="empty-copy"><span class="empty-kicker">YOUR REPORT STARTS HERE</span><h2>Good to know<br />before you go.</h2><p>Your report will bring your battery’s current state into focus.</p></div><div class="metric-preview"><div><span class="preview-icon" aria-hidden="true">◌</span><span>State of health</span></div><div><span class="preview-icon" aria-hidden="true">↗</span><span>Real-world range</span></div><div><span class="preview-icon" aria-hidden="true">ϟ</span><span>What to do next</span></div></div><div class="empty-foot"><span class="tiny-spark" aria-hidden="true">✳</span> A smarter way to stay in the know.</div></div>
 
-              <div class="loading-state hidden" id="loading-state"><div class="loading-header"><span class="empty-kicker">ANALYSIS IN PROGRESS</span><span class="loading-time">~ 5–15 SEC</span></div><h2>Checking the<br /><span>little things.</span></h2><p id="loading-message">Analyzing battery telemetry &amp; waking up diagnostic engine...</p><div class="loading-visual"><div class="loading-pulse"></div><div class="loading-wave"></div><div class="loading-wave wave-two"></div><span>ϟ</span></div><div class="skeleton-lines"><i></i><i></i><i></i></div><div class="loading-caption"><span class="live-dot"></span> CALCULATING YOUR REPORT</div></div>
+              <div class="loading-state hidden" id="loading-state"><div class="loading-header"><span class="empty-kicker">ANALYSIS IN PROGRESS</span><span class="loading-time" id="loading-time">~ 5–15 SEC</span></div><h2>Checking the<br /><span>little things.</span></h2><p id="loading-message">Analyzing battery telemetry &amp; waking up diagnostic engine...</p><div class="loading-visual" aria-hidden="true"><div class="loading-pulse"></div><div class="loading-wave"></div><div class="loading-wave wave-two"></div><span>ϟ</span></div><div class="skeleton-lines" aria-hidden="true"><i></i><i></i><i></i></div><div class="loading-caption"><span class="live-dot" aria-hidden="true"></span> CALCULATING YOUR REPORT</div></div>
 
-              <div class="error-state hidden" id="error-state"><div class="error-symbol">↻</div><span class="empty-kicker">A SMALL DETOUR</span><h2>We lost the signal.</h2><p id="error-message">The diagnostic engine couldn’t finish this check. Your details are still here—give it another try.</p><button type="button" class="retry-button" id="retry-button">Try again <span>↗</span></button><div class="error-meta">YOUR VEHICLE DETAILS ARE SAVED IN THIS FORM</div></div>
+              <div class="error-state hidden" id="error-state"><div class="error-symbol" aria-hidden="true">↻</div><span class="empty-kicker" id="error-kicker">A SMALL DETOUR</span><h2 id="error-title">We lost the signal.</h2><p id="error-message">The diagnostic engine couldn’t finish this check. Your details are still here—give it another try.</p><button type="button" class="retry-button" id="retry-button">Try again <span aria-hidden="true">↗</span></button><div class="error-meta">YOUR VEHICLE DETAILS ARE SAVED IN THIS FORM</div></div>
 
               <div class="report-state hidden" id="report-state">
-                <div class="report-head"><div><span class="empty-kicker">BATTERY HEALTH REPORT</span><span class="report-date" id="report-date"></span></div><button type="button" class="icon-button" id="edit-button" aria-label="Edit vehicle details" title="Edit details">↗</button></div>
-                <div class="health-layout"><div class="gauge-wrap" id="gauge-wrap"><svg class="gauge-svg" viewBox="0 0 240 160" role="img" aria-labelledby="gauge-title gauge-desc"><title id="gauge-title">Battery state of health</title><desc id="gauge-desc">Health score</desc><path class="gauge-track" d="M 24 138 A 96 96 0 0 1 216 138" pathLength="100" /><path class="gauge-value" id="gauge-value" d="M 24 138 A 96 96 0 0 1 216 138" pathLength="100" /></svg><div class="gauge-number"><span id="health-number">—</span><span class="gauge-percent">%</span></div><div class="gauge-label">STATE OF HEALTH</div><div class="gauge-range" id="health-range">ESTIMATE RANGE —</div></div><div class="verdict-block"><span class="verdict-label">YOUR BATTERY IS</span><span class="verdict-badge" id="verdict-badge">—</span><span class="confidence-label">MODEL CONFIDENCE <b id="confidence-text">—</b></span><div class="confidence-track"><div id="confidence-bar"></div></div><p class="takeaway" id="takeaway"></p></div></div>
+                <div class="report-head"><div><span class="empty-kicker">BATTERY HEALTH REPORT</span><span class="report-date" id="report-date"></span></div><button type="button" class="icon-button" id="edit-button" aria-label="Edit vehicle details" title="Edit details"><span aria-hidden="true">↗</span></button></div>
+                <div class="health-layout">
+                  <div class="gauge-wrap" id="gauge-wrap">
+                    <svg class="gauge-svg" viewBox="0 0 240 160" role="img" aria-labelledby="gauge-title gauge-desc"><title id="gauge-title">Battery state of health</title><desc id="gauge-desc">Health score</desc><path class="gauge-track" d="M 24 138 A 96 96 0 0 1 216 138" pathLength="100" /><path class="gauge-value" id="gauge-value" d="M 24 138 A 96 96 0 0 1 216 138" pathLength="100" /></svg>
+                    <div class="gauge-number"><span id="health-number">—</span><span class="gauge-percent">%</span></div>
+                    <div class="gauge-label">STATE OF HEALTH</div>
+                    <div class="gauge-range" id="health-range">ESTIMATE RANGE —</div>
+                    <div class="uncertainty-bar" aria-hidden="true"><div class="uncertainty-span" id="uncertainty-span"></div><div class="uncertainty-marker" id="uncertainty-marker"></div></div>
+                  </div>
+                  <div class="verdict-block">
+                    <span class="verdict-label">YOUR BATTERY IS</span>
+                    <span class="verdict-badge" id="verdict-badge">—</span>
+                    <span class="confidence-label">MODEL CONFIDENCE <b id="confidence-text">—</b></span>
+                    <div class="confidence-track"><div id="confidence-bar"></div></div>
+                    <p class="takeaway" id="takeaway"></p>
+                  </div>
+                </div>
+                <div class="comparison-strip hidden" id="comparison-strip">
+                  <span>YOUR CAR’S BMS <b id="bms-actual">—</b></span>
+                  <span id="bms-diff">—</span>
+                </div>
+                <div class="report-notices hidden" id="report-notices"></div>
                 <div class="report-divider"></div>
-                <div class="range-section"><div class="subhead"><div><span class="subhead-index">01</span><h3>The range reality</h3></div><span class="range-gap" id="range-gap">—</span></div><p class="range-caption">Claimed range vs. estimated real-world range</p><div class="range-chart"><div class="range-row"><div class="range-row-label"><span>CLAIMED</span><b id="claimed-label">— km</b></div><div class="range-track"><div class="range-fill claimed-fill" id="claimed-bar"></div></div></div><div class="range-row"><div class="range-row-label"><span>REAL WORLD</span><b id="real-label">— km</b></div><div class="range-track"><div class="range-fill real-fill" id="real-bar"></div></div></div><div class="range-axis"><span>0 km</span><span id="axis-max">— km</span></div></div></div>
+                <div class="range-section"><div class="subhead"><div><span class="subhead-index">01</span><h3>The range reality</h3></div><span class="range-gap" id="range-gap">—</span></div><p class="range-caption" id="range-caption">Claimed range vs. estimated real-world range</p><div class="range-chart"><div class="range-row"><div class="range-row-label"><span>CLAIMED</span><b id="claimed-label">— km</b></div><div class="range-track"><div class="range-fill claimed-fill" id="claimed-bar"></div></div></div><div class="range-row"><div class="range-row-label"><span>REAL WORLD</span><b id="real-label">— km</b></div><div class="range-track"><div class="range-fill real-fill" id="real-bar"></div></div></div><div class="range-axis"><span>0 km</span><span id="axis-max">— km</span></div></div></div>
                 <div class="report-divider"></div>
                 <div class="tips-section"><div class="subhead"><div><span class="subhead-index">02</span><h3>A few good habits</h3></div><span class="tips-note">SMALL THINGS ADD UP</span></div><div class="tips-list" id="tips-list"></div></div>
-                <button type="button" class="another-button" id="another-button"><span>Run another check</span><span>↗</span></button>
+                <details class="methodology-box">
+                  <summary>How this estimate is made</summary>
+                  <p id="methodology-text">Estimates come from a gradient-boosted regression model trained on synthetic physics-inspired Li-ion degradation data (calendar ageing, cycle ageing, temperature, fast-charge share, and charge limit). The confidence score reflects the width of the 10th–90th percentile interval and is lowered if charge cycles are estimated, chemistry adjustments are applied, or inputs fall outside the core training range.</p>
+                </details>
+                <button type="button" class="another-button" id="another-button"><span>Run another check</span><span aria-hidden="true">↗</span></button>
                 <p class="disclaimer">An estimate for guidance, not a substitute for a professional battery inspection.</p>
               </div>
             </div>
-            <div class="privacy-strip"><span class="privacy-icon">◈</span><p><b>Built for clarity.</b> Your estimate is based on the details you share and the patterns behind them.</p><span class="privacy-arrow">↗</span></div>
+            <div class="privacy-strip"><span class="privacy-icon" aria-hidden="true">◈</span><p><b>Privacy note.</b> Form inputs are sent via HTTPS to the estimator API solely to calculate this report. No account or personal identifier is required.</p><span class="privacy-arrow" aria-hidden="true">↗</span></div>
           </section>
         </section>
       </main>
-      <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>cellar<span class="brand-dot">.</span></span></a><span>BATTERY CARE, MADE CLEAR.</span><span>© CELLAR — EV HEALTH ESTIMATOR</span></footer>
+      <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>cellar<span class="brand-dot" aria-hidden="true">.</span></span></a><span>BATTERY CARE, MADE CLEAR.</span><span>© CELLAR — EV HEALTH ESTIMATOR</span></footer>
     </div>
   </body>
 </html>
