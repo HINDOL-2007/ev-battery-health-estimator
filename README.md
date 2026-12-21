@@ -11,7 +11,7 @@
 | Web app | https://ev-battery-health-estimator-1.onrender.com |
 | API | https://ev-battery-health-estimator-gkrd.onrender.com |
 | API docs | https://ev-battery-health-estimator-gkrd.onrender.com/docs |
-| Demo video | ADD-DEMO-VIDEO-LINK-HERE |
+| Demo video | https://drive.google.com/file/d/1BZw1mbnVPjaNzVapDV6HByM8w-LLJ0Vz/view?usp=sharing |
 
 > The API runs on a free Render instance and sleeps when idle. The first request can take about 50 seconds while it wakes up.
 
